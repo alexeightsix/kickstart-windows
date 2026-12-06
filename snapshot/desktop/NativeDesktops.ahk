@@ -49,8 +49,9 @@ RouteAppWindows() {
             current := DllCall(desktopDll "\GetWindowDesktopNumber", "Ptr", hwnd, "Int")
             if current >= 0 && current != target
                 DllCall(desktopDll "\MoveWindowToDesktopNumber", "Ptr", hwnd, "Int", target, "Int")
-        } catch TargetError {
-            ; A window may close between enumeration and inspection.
+        } catch {
+            ; A window may close between enumeration and inspection, or belong
+            ; to an elevated process (e.g. an installer) we can't query.
         }
     }
 }
