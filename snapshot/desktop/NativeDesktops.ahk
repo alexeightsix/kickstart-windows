@@ -64,8 +64,35 @@ RouteAppWindows() {
 SwitchDesktop(index) {
     global desktopDll
     count := DllCall(desktopDll "\GetDesktopCount", "Int")
-    if index < count
-        DllCall(desktopDll "\GoToDesktopNumber", "Int", index, "Int")
+    if index >= count
+        return
+    DllCall(desktopDll "\GoToDesktopNumber", "Int", index, "Int")
+    ; Windows can leave keyboard focus on a window from the previous desktop,
+    ; so the next key press lands there. Hand focus to the new desktop.
+    Sleep 60
+    FocusTopWindowOnDesktop(index)
+}
+
+FocusTopWindowOnDesktop(index) {
+    global desktopDll
+    for hwnd in WinGetList() {  ; top-level windows in z-order, topmost first
+        try {
+            if !WinGetTitle(hwnd) || WinGetMinMax(hwnd) = -1
+                continue
+            if WinGetExStyle(hwnd) & 0x80  ; WS_EX_TOOLWINDOW
+                continue
+            cls := WinGetClass(hwnd)
+            if cls = "Progman" || cls = "WorkerW" || cls = "Shell_TrayWnd"
+                || cls = "Shell_SecondaryTrayWnd"
+                continue
+            if DllCall(desktopDll "\GetWindowDesktopNumber", "Ptr", hwnd, "Int") != index
+                continue
+            WinActivate hwnd
+            return
+        }
+    }
+    ; Nothing open on that desktop: focus the desktop itself.
+    try WinActivate "ahk_class Progman"
 }
 
 #1::SwitchDesktop(0)
@@ -83,6 +110,28 @@ SwitchDesktop(index) {
 ; Keep Win available as a modifier and suppress Start on a bare Win press.
 ~LWin::SendEvent "{Blind}{vkE8}"
 ~RWin::SendEvent "{Blind}{vkE8}"
+
+; Ctrl+Q quits the focused app (macOS style) instead of whatever Windows binds it to.
+; WM_CLOSE goes to the top-level owner, so a focused plug-in or dialog window closes
+; its app (e.g. Live) and the app can still ask to save. The desktop and taskbar
+; are skipped so this can never raise the Shut Down Windows dialog.
+^q::QuitActiveApp()
+
+QuitActiveApp() {
+    hwnd := WinExist("A")
+    if !hwnd
+        return
+    root := DllCall("GetAncestor", "Ptr", hwnd, "UInt", 3, "Ptr") ; GA_ROOTOWNER
+    if root
+        hwnd := root
+    try {
+        cls := WinGetClass(hwnd)
+        if cls = "Progman" || cls = "WorkerW" || cls = "Shell_TrayWnd"
+            || cls = "Shell_SecondaryTrayWnd" || cls = "Windows.UI.Core.CoreWindow"
+            return
+        WinClose hwnd
+    }
+}
 
 ; Intercept the Windows Feedback Hub shortcut and open File Pilot on the second press.
 #f::return
