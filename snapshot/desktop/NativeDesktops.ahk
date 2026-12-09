@@ -49,6 +49,11 @@ RouteAppWindows() {
             current := DllCall(desktopDll "\GetWindowDesktopNumber", "Ptr", hwnd, "Int")
             if current >= 0 && current != target
                 DllCall(desktopDll "\MoveWindowToDesktopNumber", "Ptr", hwnd, "Int", target, "Int")
+            ; Keep Live's main window maximized (plug-in and dialog windows have
+            ; other titles; a minimized window is left alone).
+            if exe = "Ableton Live 12 Suite.exe" && InStr(WinGetTitle(hwnd), "Ableton Live 12 Suite")
+                && WinGetMinMax(hwnd) = 0
+                WinMaximize hwnd
         } catch {
             ; A window may close between enumeration and inspection, or belong
             ; to an elevated process (e.g. an installer) we can't query.
