@@ -56,6 +56,9 @@ function Send-Response($ctx, [int]$status, $body, [string]$type = 'application/j
     $ctx.Response.Close()
 }
 
+$evLog = New-Object System.Collections.ArrayList
+$evSeq = 0
+
 $task = $listener.GetContextAsync()
 while ($listener.IsListening) {
     if (-not $task.Wait(1000)) {
@@ -73,10 +76,16 @@ while ($listener.IsListening) {
             '^/kit\.json$' { Send-Response $ctx 200 ([IO.File]::ReadAllBytes((Join-Path $root 'kit.json'))); break }
             '^/api/ping$' { $lastPing = [DateTime]::Now; $everPinged = $true; Send-Response $ctx 200 '{"ok":true}'; break }
             '^/api/events$' {
+                # Every open window gets every event: events are numbered and kept
+                # briefly, and each window asks for the ones after the last it saw.
                 $lastPing = [DateTime]::Now; $everPinged = $true
-                $ev = [Mpk3]::Drain()
-                $json = '[' + (($ev | ForEach-Object { '[' + ($_ -join ',') + ']' }) -join ',') + ']'
-                Send-Response $ctx 200 $json
+                foreach ($e in [Mpk3]::Drain()) { $script:evSeq++; [void]$evLog.Add(@($script:evSeq) + $e) }
+                if ($evLog.Count -gt 500) { $evLog.RemoveRange(0, $evLog.Count - 500) }
+                # since=-1 (a window's first poll) or a number from before a restart: start from now.
+                $since = -1; [void][int]::TryParse($req.QueryString['since'], [ref]$since)
+                if ($since -lt 0 -or $since -gt $script:evSeq) { $since = $script:evSeq }
+                $new = @($evLog | Where-Object { $_[0] -gt $since } | ForEach-Object { '[' + (($_ | Select-Object -Skip 1) -join ',') + ']' })
+                Send-Response $ctx 200 ('{"seq":' + $script:evSeq + ',"events":[' + ($new -join ',') + ']}')
                 break
             }
             '^/api/state$' {

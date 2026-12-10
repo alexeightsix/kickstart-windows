@@ -255,7 +255,6 @@ function setDial(dial, v) { dial.querySelector('i').style.transform = `rotate(${
 let keyBase = 48;
 function renderKeys() {
   const wrap = $('#keys'); wrap.innerHTML = '';
-  keyBase = prog ? Math.max(0, Math.min(103, prog.octave * 12 + prog.transpose)) : 48;
   const whites = [];
   for (let n = keyBase; n <= keyBase + 24; n++) if (!NAMES[n % 12].includes('#')) whites.push(n);
   const w = 100 / whites.length;
@@ -275,18 +274,21 @@ function renderKeys() {
   }
 }
 function keyDown(n, on, vel) {
+  // After Oct −/+ on the MPK the notes move; shift the drawn 25 keys to follow.
+  if (on && (n < keyBase || n > keyBase + 24)) { keyBase = Math.max(0, Math.min(103, n - (n % 12))); renderKeys(); }
   const el = document.querySelector(`#keys [data-n="${n}"]`);
   if (el) el.classList.toggle('lit', on);
   if (on) oled(`Key ${noteName(n)} (${n})` + (vel ? ` vel ${vel}` : ''));
 }
 
 /* ---------- live MIDI from the MPK ---------- */
-let polling = false;
+let polling = false, evSince = -1;
 async function poll() {
   if (polling) return; polling = true;
   try {
-    const ev = await (await fetch('/api/events')).json();
-    for (const [kind, ch, d1, d2] of ev) {
+    const res = await (await fetch('/api/events?since=' + evSince)).json();
+    evSince = res.seq;
+    for (const [kind, ch, d1, d2] of res.events) {
       if (kind === 2) {                                         // knob / CC
         document.querySelectorAll(`.dial[data-cc="${d1}"]`).forEach(d => {
           setDial(d, d2); d.classList.add('moved'); clearTimeout(d._t); d._t = setTimeout(() => d.classList.remove('moved'), 400);
