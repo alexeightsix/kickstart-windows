@@ -1,4 +1,4 @@
-# MPK Pad Editor backend: serves the editor page on http://localhost:47832/ and
+﻿# MPK Pad Editor backend: serves the editor page on http://localhost:47832/ and
 # reads/writes Akai MPK mini 3 programs over MIDI SysEx (see Mpk3.cs).
 # Exits on its own once the page has been closed for a while.
 $ErrorActionPreference = 'Stop'
@@ -15,15 +15,23 @@ $backedUp = $false
 $lastPing = [DateTime]::Now
 $everPinged = $false
 
+# Mpk3 keeps one MIDI connection open and serializes reads and writes itself.
+function Invoke-Quiet([scriptblock]$Action) { & $Action }
+
 function Get-Program([int]$n, [switch]$Fresh) {
-    if ($Fresh -or -not $cache.ContainsKey($n)) { $cache[$n] = [Mpk3]::Read($n) }
+    if ($Fresh -or -not $cache.ContainsKey($n)) { $cache[$n] = Invoke-Quiet { [Mpk3]::Read($n) } }
     $cache[$n]
 }
 
 function ConvertTo-ProgramInfo([int]$n, [byte[]]$m) {
     $name = [Text.Encoding]::ASCII.GetString($m, 8, 16).Trim([char]0, ' ')
     $pads = foreach ($i in 0..15) { [int]$m[44 + 3 * $i] }
-    [ordered]@{ num = $n; name = $name; padChannel = [int]$m[24] + 1; pads = @($pads) }
+    $knobs = foreach ($i in 0..7) {
+        $o = 92 + 20 * $i
+        [ordered]@{ cc = [int]$m[$o + 1]; name = [Text.Encoding]::ASCII.GetString($m, $o + 4, 16).Trim([char]0, ' ') }
+    }
+    [ordered]@{ num = $n; name = $name; padChannel = [int]$m[24] + 1; keyChannel = [int]$m[26] + 1
+        octave = [int]$m[27]; transpose = [int]$m[252] - 12; pads = @($pads); knobs = @($knobs) }
 }
 
 function Save-Backup {
@@ -64,6 +72,13 @@ while ($listener.IsListening) {
             '^/$' { Send-Response $ctx 200 ([IO.File]::ReadAllBytes((Join-Path $root 'index.html'))) 'text/html'; break }
             '^/kit\.json$' { Send-Response $ctx 200 ([IO.File]::ReadAllBytes((Join-Path $root 'kit.json'))); break }
             '^/api/ping$' { $lastPing = [DateTime]::Now; $everPinged = $true; Send-Response $ctx 200 '{"ok":true}'; break }
+            '^/api/events$' {
+                $lastPing = [DateTime]::Now; $everPinged = $true
+                $ev = [Mpk3]::Drain()
+                $json = '[' + (($ev | ForEach-Object { '[' + ($_ -join ',') + ']' }) -join ',') + ']'
+                Send-Response $ctx 200 $json
+                break
+            }
             '^/api/state$' {
                 $lastPing = [DateTime]::Now
                 $ram = Get-Program 0 -Fresh
@@ -93,8 +108,10 @@ while ($listener.IsListening) {
                 if (-not $backedUp) { $backup = Save-Backup; $backedUp = $true }
                 $m = [byte[]](Get-Program $n -Fresh).Clone()
                 for ($i = 0; $i -lt 16; $i++) { $m[44 + 3 * $i] = [byte]$notes[$i] }
-                [Mpk3]::Write($n, $m)
-                if ($body.alsoRam) { Start-Sleep -Milliseconds 150; [Mpk3]::Write(0, $m) }
+                Invoke-Quiet {
+                    [Mpk3]::Write($n, $m)
+                    if ($body.alsoRam) { Start-Sleep -Milliseconds 150; [Mpk3]::Write(0, $m) }
+                }
                 Start-Sleep -Milliseconds 250
                 $check = ConvertTo-ProgramInfo $n (Get-Program $n -Fresh)
                 $ok = (($check.pads -join ',') -eq ($notes -join ','))
@@ -107,4 +124,5 @@ while ($listener.IsListening) {
         try { Send-Response $ctx 500 ([ordered]@{ error = $_.Exception.Message }) } catch {}
     }
 }
+[Mpk3]::Close()
 $listener.Stop()
