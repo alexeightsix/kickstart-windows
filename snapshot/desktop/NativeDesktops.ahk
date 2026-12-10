@@ -43,6 +43,8 @@ RouteAppWindows() {
                 target := 9
             } else if (exe = "rundll32.exe" || exe = "control.exe") && WinGetTitle(hwnd) = "Sound" {
                 target := 9
+            } else if exe = "msedge.exe" && WinGetTitle(hwnd) = "MPK Pad Editor" {
+                target := 0   ; MPK Pad Editor lives with Ableton
             } else {
                 continue
             }
