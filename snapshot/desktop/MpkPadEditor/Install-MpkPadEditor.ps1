@@ -6,7 +6,7 @@
 $ErrorActionPreference = 'Stop'
 $dest = Join-Path $env:LOCALAPPDATA 'MpkPadEditor'
 New-Item -ItemType Directory -Force $dest | Out-Null
-foreach ($f in 'Mpk3.cs', 'server.ps1', 'index.html', 'kit.json', 'Open-MpkPadEditor.ps1') {
+foreach ($f in 'Mpk3.cs', 'server.ps1', 'index.html', 'loading.html', 'kit.json', 'Open-MpkPadEditor.ps1') {
     Copy-Item (Join-Path $PSScriptRoot $f) $dest -Force
 }
 

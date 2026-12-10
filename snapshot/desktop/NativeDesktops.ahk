@@ -51,8 +51,21 @@ RouteAppWindows() {
             if target >= count || !WinGetTitle(hwnd)
                 continue
             current := DllCall(desktopDll "\GetWindowDesktopNumber", "Ptr", hwnd, "Int")
-            if current >= 0 && current != target
+            if current >= 0 && current != target {
                 DllCall(desktopDll "\MoveWindowToDesktopNumber", "Ptr", hwnd, "Int", target, "Int")
+                ; The editor is opened on purpose: follow it to Live's desktop.
+                if exe = "msedge.exe" {
+                    DllCall(desktopDll "\GoToDesktopNumber", "Int", target, "Int")
+                    ; Windows refocuses that desktop's last window (Live) shortly
+                    ; after the switch, so keep bringing the editor forward.
+                    Loop 15 {
+                        Sleep 100
+                        try WinActivate hwnd
+                        if A_Index > 4 && WinActive(hwnd)
+                            break
+                    }
+                }
+            }
             ; Keep Live's main window maximized (plug-in and dialog windows have
             ; other titles; a minimized window is left alone).
             if exe = "Ableton Live 12 Suite.exe" && InStr(WinGetTitle(hwnd), "Ableton Live 12 Suite")
