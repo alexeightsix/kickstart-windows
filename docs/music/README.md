@@ -10,6 +10,8 @@ Everything about Ableton, audio, DAWs, guitar tone and gear that came up in past
 | [Gear and setup](gear-and-setup.md) | Interface, controllers, plug-ins, projects, custom tools (MPK Pad Editor, RetryTake, Last Set, DAW Sync), desktop workflow |
 | [Q&A log](qa-log.md) | Every past music conversation by date: what you asked and what came of it |
 
+The same notes are also a searchable React site: [`site/index.html`](site/index.html) (open it in a browser). After editing these pages, rebuild it with `python docs/music/site/build.py`.
+
 ## Where this came from
 
 | Source | Sessions | Music-related |
