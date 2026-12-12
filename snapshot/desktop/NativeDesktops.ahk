@@ -122,6 +122,7 @@ FocusTopWindowOnDesktop(index) {
 #8::SwitchDesktop(7)
 #9::SwitchDesktop(8)
 #0::SwitchDesktop(9)
+#a::SwitchDesktop(3)   ; Win+A = desktop 4 (Claude); replaces Quick Settings
 
 
 ; Keep Win available as a modifier and suppress Start on a bare Win press.
