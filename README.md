@@ -11,6 +11,8 @@ Snapshot from November 18, 2026. Restore the desktop and audio workflow in the o
 3. [Plug-ins and libraries](#3-plug-ins-and-libraries)
 4. [Desktop workflow](#4-desktop-workflow): apps (Git, AutoHotkey, Vicinae, Flameshot, Tailscale, Claude, ChatGPT, GitHub Desktop, Herdr, Rex, File Pilot), wallpaper, power, hotkeys, virtual desktops, hidden taskbar, Caps Lock
 
+**[Music production notes](docs/music/README.md):** Ableton how-tos, mixing and tone settings, troubleshooting, gear and a log of past questions, gathered from earlier AI chats.
+
 ## 1. Windows, motherboard, graphics and RGB
 
 1. Install the latest Windows 11 x64 updates. The native vertical taskbar setting may depend on the build.
