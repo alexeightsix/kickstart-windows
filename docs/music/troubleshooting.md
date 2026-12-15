@@ -36,6 +36,7 @@ Every audio, MIDI and DAW problem from past chats. Status: **Confirmed** fixed, 
 | Clips go gray while armed | Monitor = In | Monitor **Auto** | Confirmed |
 | Hear playback on both headphones and speakers | The Scarlett Solo 3rd Gen sends the same signal to both with one knob | Switch speakers off, or add a monitor controller (e.g. Mackie Big Knob Passive) | — |
 | Want the Yeti or another USB device as output | One ASIO driver = one device | Best: Focusrite ASIO for in and out. Otherwise MME (~279 ms latency) or ASIO4ALL with both devices (~44 ms at 512 samples) | Confirmed settings |
+| No sound at all after a crash (Dec 14) | Live 12.4.17 reopened a blank set, and FlexASIO was outputting to the Focusrite in exclusive mode while the Scarlett wasn't being used | FlexASIO output → **Speakers (USB Advanced Audio Device)**, input → Realtek **Line In** (blue jack), both shared mode; reselect FlexASIO in Live and check with Test Tone | Confirmed |
 | Bluetooth headphones missing in Live | Not offered under ASIO | Pair in Windows, then Live driver MME/DirectX | Unverified |
 | Onboard mic / line-in missing in Windows | Realtek chip on a generic driver | Installed MSI Realtek HD Universal Driver 6.0.10007.1 | Confirmed |
 | Line source distorts in the mic jack | Mic jack expects mic level | Use the blue Line In (back) or the Focusrite | — |
