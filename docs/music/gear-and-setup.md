@@ -6,7 +6,7 @@ What the studio PC has and how it's wired, as recorded in past chats. Install st
 
 - **Interface:** Focusrite **Scarlett Solo 3rd Gen**, driver **Focusrite USB ASIO**, 44.1 kHz, 256-sample buffer (128 or lower when playing through amp sims). Guitar/bass go into **Input 2** (Inst/Hi-Z, 48V off). Speakers on the rear outputs; headphones and rear outs share one signal and one analogue knob, which can't be MIDI-mapped.
 - **Controller:** Akai **MPK mini 3** on program 1 "MPC" (pad 1 = note 36). Knob **K1 sends CC70** and is mapped to Live's Main volume. Its knobs are one-way (no LED feedback). Remote is on for it in Live.
-- **Also seen:** a USB digital piano (model unknown), Blue Yeti USB mic (its headphone out shows as "Headphones (Blue Matrix)"), a C-Media USB audio device, a TONEX pedal (line-level), monitor speakers, guitar, a bass guitar (bought Nov 2026) and an acoustic drum kit.
+- **Also seen:** a USB digital piano (model unknown), Blue Yeti USB mic (on Dec 15, 2026, replugging it made **USB Advanced Audio Device** reconnect, so that appears to be its Windows name for both mic and headphone out; earlier notes called the headphone out "Headphones (Blue Matrix)"), a TONEX pedal (line-level), monitor speakers, guitar, a bass guitar (bought Nov 2026) and an acoustic drum kit.
 - **Onboard audio:** MSI PRO B650M-A WIFI, Realtek, on the MSI Realtek HD Universal Driver 6.0.10007.1. Back jacks: pink mic, blue line in, green out.
 - **Display:** LG 4K TV at 3840×2160 with Just Scan on.
 
