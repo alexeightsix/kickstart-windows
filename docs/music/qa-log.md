@@ -44,3 +44,9 @@ Source: **Codex** = the ChatGPT/Codex desktop app; **Claude** = Claude Code in t
 - **Dec 6 · Claude · DAW Sync.** Prototype for swapping stems with a friend on Cubase (not tested with real bounces).
 - **Dec 6 · Codex · Mango Chili cover art.** 10 cover concepts.
 - **Dec 11 · Claude · Moon Marauder mix.** Search drum rows with 🔍; notes one grid cell long; velocity ramp 30→127 on the bar-15 fill; drums too low → Drum Buss; levels reset to Main 0 dB with ~−5.5 dB peaks. None of this is saved yet.
+- **Dec 12 · Claude · Audio drivers and drum pad.** FlexASIO and ASIO4ALL tried with the Yeti, Line In and the Focusrite; crackle traced to two USB clocks; Reduced Latency When Monitoring on; Drumagog 6 trial and PEEL STEMS 2 demo installed; practice pad → MIDI with Drumagog; many Moon Marauder copies made by editing the `.als`.
+- **Dec 13–16 · Codex · a2 DAW.** Building a Rust DAW that clones Live's devices; no music settings changed. Disk space ran out during builds.
+- **Dec 14 · Claude · Live commentary removal.** Separatit 0.4.0 installed; VB-CABLE never installed, so it isn't routed yet (open).
+- **Dec 15 · Claude · Drum presets, pick noise, FlexASIO GUI, Bluetooth.** Rudiment grooves; Transpose to move drum rows; pick noise cut on Guitar 1; Punk Drum Chain made; FlexASIO GUI and Bluetooth headphones set up; EQ Trainer ear-training app built (later lost).
+- **Dec 16 · Claude · Levels, mastering, short cymbals.** Crashes and hats set to 1/32; playability check (listed only); levels guitar → drums → bass; Ozone unauthorized, so the Punk Master Chain + limiter took over (−10.3 LUFS); kick raised; SSD5 crash hold/release shortened; Live switched to the Focusrite.
+- **Dec 17 · Claude · Monitoring and exports.** Windows volume doesn't apply under Focusrite ASIO; Monitor Volume Utility added to Main; Export MIDI Clip; Neural Amp Modeler downloaded as the free TONEX alternative (not installed yet).

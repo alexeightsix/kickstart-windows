@@ -1,6 +1,6 @@
 # Music production notes
 
-Everything about Ableton, audio, DAWs, guitar tone and gear that came up in past AI chats on this PC, gathered on December 11, 2026.
+Everything about Ableton, audio, DAWs, guitar tone and gear that came up in past AI chats on this PC, gathered on December 11, 2026 and brought up to date on December 17, 2026.
 
 | Page | What's in it |
 | --- | --- |
@@ -16,8 +16,8 @@ The same notes are also a searchable React site: [`site/index.html`](site/index.
 
 | Source | Sessions | Music-related |
 | --- | --- | --- |
-| Codex (the "ChatGPT" desktop app here is OpenAI's Codex app) — `~\.codex` | 28 threads, Oct 2 – Dec 6, 2026 | 21 |
-| Claude Code (Claude desktop app, Code tab) — `~\.claude\projects` | 6 sessions, Nov 22 – Dec 11, 2026 | 4 |
+| Codex (the "ChatGPT" desktop app here is OpenAI's Codex app) — `~\.codex` | 28 threads, Oct 2 – Dec 6, 2026, plus 79 sessions Dec 13–16 (the a2 DAW project) | 21 |
+| Claude Code (Claude desktop app, Code tab) — `~\.claude\projects` | 10 sessions, Nov 22 – Dec 17, 2026 | 6 |
 
 Not covered, because nothing is stored on this PC:
 - **ChatGPT web / claude.ai chats** live on those services' servers. Export them from each site's settings if you want them added.

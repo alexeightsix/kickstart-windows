@@ -40,6 +40,11 @@ Every audio, MIDI and DAW problem from past chats. Status: **Confirmed** fixed, 
 | Yeti has a light but isn't listed by name in Windows | It appears to show up under the generic name **USB Advanced Audio Device** | Use **Speakers (USB Advanced Audio Device)** for its headphone jack and **Microphone (USB Advanced Audio Device)** for its mic. After replugging, reselect FlexASIO in Live | Identified by replugging; sound not yet confirmed |
 | TP-Link Bluetooth USB Adapter shows an error (Code 31) | Windows runs only one Bluetooth adapter at a time, and the motherboard's **RZ616** is already active (System log, BTHUSB event 6) | Use the built-in one and unplug the TP-Link stick. To use the stick instead, disable the RZ616 in Device Manager and pair again | Cause confirmed |
 | Bluetooth headphones missing in Live | Not offered under ASIO4ALL or Focusrite ASIO | Connect them in Windows, set the FlexASIO output to **Headphones (Blue Matrix)** (not the Headset/Hands-Free entries) with Exclusive off and `wasapiAutoConvert = true`, then reselect FlexASIO in Live. Expect extra delay: listening only, not recording | FlexASIO driver test passed; not yet heard in Live |
+| Windows volume slider does nothing in Live | Live is on **Focusrite USB ASIO**, which bypasses the Windows mixer | Use the Solo's knob, or a Utility ("Monitor Volume") at the end of Main, set back to 0 dB before export. With FlexASIO in shared mode the Windows slider works | Confirmed (Dec 17) |
+| Crackling with FlexASIO even at 512 samples | Input and output on two different USB devices (Yeti in, Focusrite out), each with its own clock | Use one device for both, or Line In + one output | Confirmed (Dec 12) |
+| ASIO4ALL buffer change ignored | Live kept 512 samples whatever the ASIO4ALL panel said | Switched to FlexASIO | Open |
+| Assumed FlexASIO but Live was on MME/DirectX | Driver Type had been changed | Check Settings → Audio → Driver Type before debugging levels or latency | Confirmed (Dec 16) |
+| Want to hear a line source (e.g. a monitor's headphone out) through Windows | — | Plug it into the blue Line In; Sound → Recording → Line In → Listen → **Listen to this device**, level ~50. Doesn't work while Live holds the output in exclusive mode | Confirmed (Dec 12) |
 | Onboard mic / line-in missing in Windows | Realtek chip on a generic driver | Installed MSI Realtek HD Universal Driver 6.0.10007.1 | Confirmed |
 | Line source distorts in the mic jack | Mic jack expects mic level | Use the blue Line In (back) or the Focusrite | — |
 
@@ -54,6 +59,9 @@ Every audio, MIDI and DAW problem from past chats. Status: **Confirmed** fixed, 
 | Ample Bass P silent with a red error | Sample library missing | Downloaded the 4.6 GB library and linked it; reload in Live. Still a 7-day demo. | Confirmed in standalone |
 | Ozone module plug-ins not found | Live didn't rescan | Settings → Plug-Ins → Rescan | — |
 | Ozone stops working | 10-day trial ended (inserts silence) | Buy or re-authorize; export masters before it ends | — |
+| Ozone shows **Missing Authorization** | 10-day trial over (Dec 16) | Can't be fixed without signing in or buying; use the Punk Master Chain | Confirmed |
+| NAM installer won't start from Claude | It's unsigned and needs admin; auto mode refuses | Run `Downloads\nam-v0.8.2\x\NeuralAmpModeler Installer.exe` yourself | Open (Dec 17) |
+| SSD5 crashes ring for seconds after shortening Release | The **S** (hold) time, 5 s, runs before release | Shorten S too (0.2 s), with LINK on | Confirmed (Dec 16) |
 | Amp Locker missing in beat3 | Not installed | Installer kept at `Documents\Codex\2026-11-14\is-t\outputs\AmpLockerWin.exe` | Open |
 
 ## Ableton editing and timing
@@ -84,4 +92,6 @@ Every audio, MIDI and DAW problem from past chats. Status: **Confirmed** fixed, 
 | Win+1 opens Firefox instead of switching desktop | The desktop hotkey script isn't running | Restart "Native Desktop Hotkeys" from the Startup folder | — |
 | TV crops window edges | TV overscan | LG TV → Picture → Aspect Ratio → **Just Scan** on | Confirmed |
 | PC freezes ~1 s when opening Chrome | Not CPU or disk load | Try turning off Chrome's graphics acceleration | Unverified |
+| `C:` almost full; builds fail | Rust `target` folders (13 GB+), Codex worktrees, hibernation file, Recycle Bin | Delete `target`/`debug`/`release` folders (they rebuild), empty the Recycle Bin; hibernation is already off | Recurring (2.9 GB free on Dec 17) |
+| Ableton shows "Report a Crash" after restarting (Dec 17, 11:21) | Unknown; Live reopened the set with unsaved changes | Check recent edits are still there before saving | Open |
 | Rust build error LNK1104 (DAW Sync) | Path over 260 characters | Short `CARGO_TARGET_DIR` (e.g. `C:\dawsync-build`) | Confirmed |

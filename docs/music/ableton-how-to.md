@@ -71,6 +71,9 @@ If letter shortcuts do nothing, click into the Arrangement first and make sure t
 - Punk workflow: 2-bar verse beat + 2-bar chorus beat → Ctrl+D to repeat → make the last bar a fill → crash on the next downbeat. Write one beat per song section letter and copy it wherever that letter returns.
 - Helpers: SSD5 **Grooves** tab (drag a groove to the track), Live's **Generate** (Rhythm) and **Transform → Randomize**, or play the MPK pads and Ctrl+U.
 - Metal: 150 BPM, 8th hats, snare 2 & 4, kick 1 & 3 plus double-kick fills, crash on section starts, vary velocities. A starter preset **SSD Metal Starter - Dry and Tight** is in your User Library.
+- **Fills and rudiments:** grooves (`.agr`, e.g. your "3 stroke roll" and "4 Stroke roll with accents") can't be dropped into the note editor; drag them onto an empty Arrangement lane. A groove on a straight 1/16 grid won't make a roll. Save reusable fills as clips in User Library → Clips.
+- **Move a drum to another row without scrolling:** select the notes → Clip View → Pitch & Time → **Transpose** by the offset. Clicking a row's key in the piano roll selects all its notes (Shift-click adds rows); **Set Length** there (e.g. 1/32) shortens them all, handy for one-hit crashes and hats.
+- **Hide unused drum rows:** Fold shows only rows with notes, so put a muted placeholder note on each drum you want to keep visible.
 - One MIDI track per kit; mix inside SSD5's mixer. Route single drums to their own audio tracks only if you need Ableton effects on them.
 
 ## Recording
@@ -81,6 +84,8 @@ If letter shortcuts do nothing, click into the Arrangement first and make sure t
 - **Overdub onto existing drums:** turn on **MIDI Arrangement Overdub** (the + next to Record). To keep new hits separate, make a new MIDI track with MIDI From = MPK mini 3 and MIDI To = the Drums track, and arm only that.
 - **Punch in/out:** Arrangement → select the section → Ctrl+L → turn on Punch-In and Punch-Out (either side of the Loop switch) → arm → start a few bars early → F9. Count-in: metronome dropdown → Count-In.
 - **Take lanes / comping:** Loop + Punch-In + Punch-Out on, arm, record once; every loop pass is a new take lane and the newest plays. Older takes are never overwritten. Show lanes with **Ctrl+Alt+U**. Select part of a lane → **Enter** copies it to the main lane. Draw mode (B) and clicking a lane section also works. ↑/↓ moves the selection between lanes; the speaker icon auditions a lane. Cycling takes was given as Ctrl+Shift+↑/↓ in one answer and Ctrl+↑/↓ in another; check Live's Info View.
+- **Options → Reduced Latency When Monitoring** is on (since Dec 12, 2026); keep it on when playing through amp sims.
+- **Drum pad → MIDI (Drumagog):** mic a practice pad (Yeti, cardioid, side-on), EQ Eight (HP 150 Hz, +4 dB at 3 kHz, LP 10 kHz) → Gate (−24 dB) → Drumagog 6 in Drum mode (threshold −19 dB, retrigger 10 ms). A MIDI track with MIDI From = the audio track → Drumagog 6 records the hits as notes. Live mode cuts the delay to 2 ms but greys out Retrigger.
 - **Hands-free record:** Ctrl+M → click Record → press a pad/pedal → Ctrl+M. Your custom **RetryTake** script does "drop last take and record again from 0:00" on an MPK pad (see [Gear and setup](gear-and-setup.md#retrytake-remote-script)).
 
 ## Audio clips: warp, timing, pitch
@@ -107,6 +112,8 @@ If letter shortcuts do nothing, click into the Arrangement first and make sure t
 ## Bouncing and exporting
 
 - **MIDI → audio:** **Bounce to New Track** (Ctrl+B) keeps the MIDI; **Bounce Track in Place** replaces it; Freeze → Flatten is the older way. Leave a bar or two of tail. SSD5 bounces came out silent once; recording in real time (new audio track, Audio From = the drums track, **Post FX**) works around it.
+- **Export MIDI:** click a MIDI clip → File → **Export MIDI Clip** (Ctrl+Shift+E). One clip per file, so one track per file; to get a whole track, select its range and press **Ctrl+J** (Consolidate) first, then Ctrl+Z afterwards. The file has notes, velocity and timing only; drum notes keep SSD5's numbering.
+- **Export one track:** in the Export dialog pick it under Rendered Track; Live adds the track name to the file name. The choice is remembered even if you cancel, so set it back to **Main**. A time selection in the Arrangement sets Render Start/Length, so check them (Moon Marauder: 1.1.1, length 43).
 - **Export MP3:** select the whole song in the Arrangement (otherwise only the loop range exports) → Ctrl+Shift+R → Rendered Track **Main** → check Render Start/Length → Encode MP3 **On** (320 kbps), PCM off → Export.
 - **Stems:** Rendered Track = **All Individual Tracks**. For a collaborator, send dry guitar (before TONEX), bass, drums and a full-mix reference, all starting at bar 1. **File → Collect All and Save** gathers a set's audio.
 - **Copy a set without its effects:** that's how `beat3 Dry` was made (see [Gear and setup](gear-and-setup.md#projects)).
