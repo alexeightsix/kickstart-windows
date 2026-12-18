@@ -34,7 +34,7 @@ What the studio PC has and how it's wired, as recorded in past chats. Install st
 | **Steven Slate Drums 5** (Free) | `SSDSampler5`, kit Deluxe 2 Free. Managed with Steven Slate Audio Center. Used with the **SSD5 (Drumverter)** rack for drum names. User Library preset "SSD Metal Starter - Dry and Tight". |
 | **TSE B.O.D.** 3.0.0 (VST2) | Free bass amp. In `Documents\VST2` (Live's VST2 folder) and `C:\Program Files\VstPlugins\TSE AUDIO`. |
 | **iZotope Ozone 12 Advanced** 12.2.0 | 10-day trial from Dec 6, 2026. Showed **Missing Authorization** by Dec 16 and was taken off Main; the Punk Master Chain replaced it. |
-| **Neural Amp Modeler** 0.8.2 | Free, open-source TONEX alternative. Downloaded Dec 17, 2026 to `Downloads\nam-v0.8.2`; not installed yet. |
+| **Neural Amp Modeler** 0.8.2 | Free, open-source TONEX alternative. Installed Dec 17, 2026 (VST3 + standalone). |
 | **Drumagog 6** 6.0.13 | 7-day Platinum trial from Dec 12, 2026: turns a miked practice pad into drum hits. |
 | **zplane PEEL STEMS 2** 2.1.0 demo | Real-time stem separation, ~245 ms delay (Dec 12, 2026). |
 | **Separatit** 0.4.0 (standalone) | Removes voices from live audio, ~0.3–0.6 s delay. Needs VB-CABLE, which never got installed. |

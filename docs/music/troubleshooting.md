@@ -60,7 +60,7 @@ Every audio, MIDI and DAW problem from past chats. Status: **Confirmed** fixed, 
 | Ozone module plug-ins not found | Live didn't rescan | Settings → Plug-Ins → Rescan | — |
 | Ozone stops working | 10-day trial ended (inserts silence) | Buy or re-authorize; export masters before it ends | — |
 | Ozone shows **Missing Authorization** | 10-day trial over (Dec 16) | Can't be fixed without signing in or buying; use the Punk Master Chain | Confirmed |
-| NAM installer won't start from Claude | It's unsigned and needs admin; auto mode refuses | Run `Downloads\nam-v0.8.2\x\NeuralAmpModeler Installer.exe` yourself | Open (Dec 17) |
+| NAM installer wouldn't start from Claude | It's unsigned and needs admin; auto mode refused it until you asked directly | Installed from the terminal with `/SILENT` once you asked | Fixed (Dec 17) |
 | SSD5 crashes ring for seconds after shortening Release | The **S** (hold) time, 5 s, runs before release | Shorten S too (0.2 s), with LINK on | Confirmed (Dec 16) |
 | Amp Locker missing in beat3 | Not installed | Installer kept at `Documents\Codex\2026-11-14\is-t\outputs\AmpLockerWin.exe` | Open |
 
