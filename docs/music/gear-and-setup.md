@@ -89,6 +89,6 @@ What the studio PC has and how it's wired, as recorded in past chats. Install st
 
 ## Desktop workflow for music
 
-- AutoHotkey `NativeDesktops.ahk` keeps **Ableton (maximized) and the MPK Pad Editor on desktop 1**, TONEX standalone on 2, Firefox/Chrome on 3, Claude/ChatGPT on 4, sound settings on 10. Win+1…0 switch desktops; Win+A goes to 4; Ctrl+Q closes the focused app.
+- AutoHotkey `NativeDesktops.ahk` keeps **Ableton (maximized) and the MPK Pad Editor on desktop 1**, TONEX standalone on 2, Firefox/Chrome on 3, Claude/ChatGPT on 4, sound settings on 10. Win+1…0 switch desktops; Win+A goes to 4; Win+Q closes the focused window.
 - Taskbar at the bottom with auto-hide, so Live gets the full screen.
 - When an assistant needs to click inside Live, Live has to be on screen: Live's number boxes ignore background clicks.

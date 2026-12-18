@@ -129,11 +129,11 @@ FocusTopWindowOnDesktop(index) {
 ~LWin::SendEvent "{Blind}{vkE8}"
 ~RWin::SendEvent "{Blind}{vkE8}"
 
-; Ctrl+Q quits the focused app (macOS style) instead of whatever Windows binds it to.
+; Win+Q closes the focused window, replacing Windows Search. Ctrl+Q is left to the apps.
 ; WM_CLOSE goes to the top-level owner, so a focused plug-in or dialog window closes
 ; its app (e.g. Live) and the app can still ask to save. The desktop and taskbar
 ; are skipped so this can never raise the Shut Down Windows dialog.
-^q::QuitActiveApp()
+#q::QuitActiveApp()
 
 QuitActiveApp() {
     hwnd := WinExist("A")
