@@ -78,6 +78,28 @@ RouteAppWindows() {
     }
 }
 
+; Taskbar: auto-hidden on desktop 1 (Ableton), always visible on the others.
+; Polling catches every way of switching (Win+number, Ctrl+Win+arrows, Task View).
+SetTimer UpdateTaskbar, 150
+OnMessage DllCall("RegisterWindowMessageW", "Str", "TaskbarCreated", "UInt"), (*) => UpdateTaskbar(true)
+UpdateTaskbar()
+
+UpdateTaskbar(force := false) {
+    global desktopDll
+    static lastHide := -1
+    desktop := DllCall(desktopDll "\GetCurrentDesktopNumber", "Int")
+    if desktop < 0
+        return
+    hide := desktop = 0
+    if hide = lastHide && !force
+        return
+    data := Buffer(A_PtrSize = 8 ? 48 : 36, 0)   ; APPBARDATA
+    NumPut "UInt", data.Size, data
+    NumPut "Ptr", hide ? 1 : 2, data, data.Size - A_PtrSize   ; ABS_AUTOHIDE : ABS_ALWAYSONTOP
+    DllCall("shell32\SHAppBarMessage", "UInt", 10, "Ptr", data, "Ptr")   ; ABM_SETSTATE
+    lastHide := hide
+}
+
 SwitchDesktop(index) {
     global desktopDll
     count := DllCall(desktopDll "\GetDesktopCount", "Int")
